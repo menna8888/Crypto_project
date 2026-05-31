@@ -1,0 +1,26 @@
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+<div class="sidebar">
+<h2>Crypto ToolKit</h2>
+<a class="nav-btn" href="/">Dashboard</a>
+<a class="nav-btn" href="/symmetric">Symmetric</a>
+<a class="nav-btn" href="/rsa">Asymmetric</a>
+<a class="nav-btn" href="/encoding">Encoding</a>
+<a class="nav-btn" href="/hashing">Hashing</a>
+</div>
+
+<div class="main">
+{% block content %}{% endblock %}
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

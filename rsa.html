@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+
+<div class="card">
+<h2>Asymmetric Encryption (RSA)</h2>
+
+<!-- Generate Keys -->
+<form method="POST">
+  <button type="submit" name="action" value="generate">Generate Keys</button>
+</form>
+
+{% if public_key %}
+<h4>Public Key</h4>
+<textarea id="pubKey" rows="5" readonly>{{ public_key }}</textarea>
+<button type="button" onclick="copyKey('pubKey')">Copy</button>
+
+<h4>Private Key</h4>
+<textarea id="privKey" rows="5" readonly>{{ private_key }}</textarea>
+<button type="button" onclick="copyKey('privKey')">Copy</button>
+{% endif %}
+
+<hr>
+
+<div style="margin-bottom:10px;">
+  <button type="button" id="encBtn" onclick="setMode('encrypt')">Encrypt</button>
+  <button type="button" id="decBtn" onclick="setMode('decrypt')">Decrypt</button>
+</div>
+
+<!-- Encrypt / Decrypt -->
+<form method="POST" onsubmit="return validateMode()">
+
+<input type="hidden" name="action" id="actionInput">
+
+<textarea id="mainText" name="text" rows="4" placeholder="Choose Encrypt or Decrypt first"></textarea>
+
+<!-- Public Key -->
+<div id="pubBox" style="display:none;">
+  <label>Public Key (for encryption)</label>
+  <textarea name="public_key" rows="5" placeholder="Please, enter Public Key here"></textarea>
+</div>
+
+<!-- Private Key -->
+<div id="privBox" style="display:none;">
+  <label>Private Key (for decryption)</label>
+  <textarea name="private_key" rows="5" placeholder="Please, enter Private Key here"></textarea>
+</div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+{% if error %}
+<div class="error">{{error}}</div>
+{% endif %}
+
+{% if result %}
+<div class="result" id="resultBox">
+
+{% if action == "encrypt" %}
+<h4>🔐 Ciphertext after encryption</h4>
+{% elif action == "decrypt" %}
+<h4>🔓 Plaintext after decryption</h4>
+{% endif %}
+
+<pre id="res">{{result}}</pre>
+<button type="button" onclick="copyText()">Copy</button>
+
+</div>
+{% endif %}
+
+</div>
+<div class="card">
+  <h3>Info</h3>
+
+  <ul>
+    <li><b>Asymmetric Encryption (RSA)</b> uses two different keys: a public key and a private key.</li>
+    
+    <li><b>Public Key:</b> used for encryption and can be shared with others.</li>
+    
+    <li><b>Private Key:</b> used for decryption and must be kept secret.</li>
+    
+    <li><b>Encryption:</b> converts plaintext into ciphertext using the public key.</li>
+    
+    <li><b>Decryption:</b> converts ciphertext back into plaintext using the private key.</li>
+    
+    <li>You must generate keys before performing encryption or decryption.</li>
+    
+    <li>Encrypted text is usually long — this is normal in RSA.</li>
+    
+    <li>If the wrong private key is used, decryption will fail.</li>
+  </ul>
+
+</div>
+
+</div>
+
+{% endblock %}

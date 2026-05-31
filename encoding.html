@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+
+<div class="card">
+<h2>Encoding</h2>
+
+<!-- Step 1: Choose Mode -->
+<div style="margin-bottom:10px;">
+  <button type="button" id="encBtn" onclick="setEncodingMode('encode')">Encode</button>
+  <button type="button" id="decBtn" onclick="setEncodingMode('decode')">Decode</button>
+</div>
+
+<!-- Step 2: Choose Type -->
+<div id="typeBox" style="display:none; margin-bottom:10px;">
+  <button type="button" onclick="setEncodingType('base64', this)">Base64</button>
+  <button type="button" onclick="setEncodingType('hex', this)">Hex</button>
+  <button type="button" onclick="setEncodingType('url', this)">URL</button>
+</div>
+
+<!-- Form -->
+<form method="POST" onsubmit="return validateEncoding()">
+
+<input type="hidden" name="action" id="actionInput">
+
+<textarea id="mainText" name="text" rows="4" placeholder="Choose Encode or Decode first"></textarea>
+
+<button type="submit">Submit</button>
+
+</form>
+
+{% if error %}
+<div class="error">{{error}}</div>
+{% endif %}
+
+{% if result %}
+<div class="result" id="resultBox">
+
+{% if "encode" in action %}
+<h4>🔐 Encoded Text</h4>
+{% elif "decode" in action %}
+<h4>🔓 Decoded Text</h4>
+{% endif %}
+
+<pre id="res">{{result}}</pre>
+<button type="button" onclick="copyText()">Copy</button>
+
+</div>
+{% endif %}
+
+</div>
+
+<div class="card">
+  <h3>Info</h3>
+
+  <ul>
+    <li><b>Encoding</b> is NOT encryption (it is not secure).</li>
+    
+    <li>It changes the format of data for safe storage or transmission.</li>
+    
+    <li><b>Encode:</b> converts text into another format (Base64, Hex, URL).</li>
+    
+    <li><b>Decode:</b> restores the original text from the encoded format.</li>
+    
+    <li>
+      <b>Types:</b>
+      <ul class="inner-list">
+        <li><b>Base64:</b> commonly used for data transfer.</li>
+        <li><b>Hex:</b> represents data using hexadecimal values.</li>
+        <li><b>URL Encoding:</b> used for safe URLs.</li>
+      </ul>
+    </li>
+    
+    <li>If decoding fails, the input format is incorrect.</li>
+  </ul>
+
+</div>
+
+</div>
+
+{% endblock %}

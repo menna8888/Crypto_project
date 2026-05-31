@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+
+<div class="card">
+<h3>Symmetric</h3>
+<p>Encrypt using one secret key (AES, DES, 3DES)</p>
+<a href="/symmetric"><button>Open</button></a>
+</div>
+
+<div class="card">
+<h3>Asymmetric</h3>
+<p>RSA uses public/private keys</p>
+<a href="/rsa"><button>Open</button></a>
+</div>
+
+<div class="card">
+<h3>Encoding</h3>
+<p>Convert formats (Base64, Hex, URL)</p>
+<a href="/encoding"><button>Open</button></a>
+</div>
+
+<div class="card">
+<h3>Hashing</h3>
+<p>Secure irreversible hashing</p>
+<a href="/hashing"><button>Open</button></a>
+</div>
+
+</div>
+{% endblock %}

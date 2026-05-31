@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Symmetric Encryption</h2>
+
+    <!-- Step 1 -->
+    <div style="margin-bottom:10px;">
+      <button type="button" id="encBtn" onclick="setSymmetricMode('encrypt')">Encrypt</button>
+      <button type="button" id="decBtn" onclick="setSymmetricMode('decrypt')">Decrypt</button>
+    </div>
+
+    <form method="POST" onsubmit="return validateSymmetric()">
+
+      <input type="hidden" name="action" id="actionInput">
+      <input type="hidden" name="algo" id="algo">
+
+      <textarea id="mainText" name="text" placeholder="Choose Encrypt or Decrypt first"></textarea>
+
+      <input name="key" placeholder="Enter Secret Key">
+
+      <!-- Step 2 -->
+      <div class="grid" id="algoBox">
+        <button type="button" onclick="setAlgo('aes', this)">AES</button>
+        <button type="button" onclick="setAlgo('des', this)">DES</button>
+        <button type="button" onclick="setAlgo('3des', this)">3DES</button>
+      </div>
+
+      <p id="selectedAlgo" class="algo-badge" style="display:none;"></p>
+
+      <button type="submit">Submit</button>
+
+    </form>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <div class="result" id="resultBox">
+
+      {% if action == "encrypt" %}
+      <h4>🔐 Ciphertext after encryption</h4>
+      {% elif action == "decrypt" %}
+      <h4>🔓 Plaintext after decryption</h4>
+      {% endif %}
+
+      <pre id="res">{{ result }}</pre>
+      <button type="button" onclick="copyText()">Copy</button>
+
+    </div>
+    {% endif %}
+
+  </div>
+
+<div class="card">
+  <h3>Info</h3>
+
+  <ul>
+    <li><b>Symmetric Encryption</b> uses a single secret key for both encryption and decryption.</li>
+    
+    <li>You must use the <b>same key</b> to decrypt the data that was used to encrypt it.</li>
+    
+    <li><b>Encryption:</b> converts plaintext into ciphertext (unreadable text).</li>
+    
+    <li><b>Decryption:</b> converts ciphertext back into the original plaintext.</li>
+    
+    <li>
+      <b>Algorithms:</b>
+      <ul>
+        <li><b>AES:</b> most secure and widely used.</li>
+        <li><b>DES:</b> older and less secure.</li>
+        <li><b>3DES:</b> improved version of DES but slower.</li>
+      </ul>
+    </li>
+    
+    <li>You must choose an algorithm and enter a valid secret key before submitting.</li>
+    
+    <li>If the key is incorrect, decryption will fail or return invalid data.</li>
+  </ul>
+
+</div>
+
+</div>
+
+{% endblock %}

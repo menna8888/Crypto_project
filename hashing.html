@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+
+<div class="card">
+<h2>Hashing</h2>
+
+<!-- Step 1: Choose Type -->
+<div id="hashBox" style="margin-bottom:10px;">
+  <button type="button" id="sha256Btn" onclick="setHashType('sha256', this)">SHA-256</button>
+  <button type="button" id="sha512Btn" onclick="setHashType('sha512', this)">SHA-512</button>
+  <button type="button" id="saltedBtn" onclick="setHashType('salted', this)">Salted</button>
+</div>
+
+<!-- Form -->
+<form method="POST" onsubmit="return validateHash()">
+
+<input type="hidden" name="action" id="actionInput">
+
+<textarea id="mainText" name="text" rows="4" placeholder="Enter text to hash"></textarea>
+
+<button type="submit">Generate Hash</button>
+
+</form>
+
+{% if error %}
+<div class="error">{{error}}</div>
+{% endif %}
+
+{% if result %}
+<div class="result" id="resultBox">
+
+<h4>🔒 Hashed Output</h4>
+
+<pre id="res">{{result}}</pre>
+<button type="button" onclick="copyText()">Copy</button>
+
+</div>
+{% endif %}
+
+</div>
+
+<div class="card">
+  <h3>Info</h3>
+
+  <ul>
+    <li><b>Hashing</b> is a one-way process (cannot be reversed).</li>
+    
+    <li>It converts input data into a fixed-length hash value.</li>
+    
+    <li><b>Same input → same hash</b> (deterministic).</li>
+    
+    <li><b>Different input → completely different hash</b> (even with small changes).</li>
+    
+    <li>
+      <b>Algorithms:</b>
+      <ul class="inner-list">
+        <li><b>SHA-256:</b> secure and commonly used.</li>
+        <li><b>SHA-512:</b> stronger and produces longer output.</li>
+        <li><b>Salted:</b> adds randomness to increase security.</li>
+      </ul>
+    </li>
+    
+    <li>Hashing is mainly used for storing passwords securely.</li>
+    
+    <li>Unlike encryption, hashing cannot be decrypted.</li>
+  </ul>
+
+</div>
+
+</div>
+
+{% endblock %}
